@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Bank ATM System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+    <div class="lang-switcher">
+        <button class="lang-btn active" id="lang-ar">العربية</button>
+        <button class="lang-btn" id="lang-en">English</button>
+    </div>
+
+    <div class="atm-machine">
+        <div class="atm-header">
+            <div class="bank-logo">
+                <i class="fas fa-university"></i>
+                <span id="bank-name">بنك الرقمية | Digital Bank</span>
+            </div>
+            <div class="atm-status">
+                <div class="status-indicator active"></div>
+                <span id="status-text">جاهز للخدمة | Ready</span>
+            </div>
+        </div>
+
+        <div class="atm-body">
+            <div class="card-slot">
+                <i class="fas fa-credit-card"></i>
+                <div class="slot-glow"></div>
+            </div>
+
+            <div class="main-display">
+                <div id="display" class="display-screen">
+                    <div class="display-header">
+                        <span id="display-title" class="display-title">مرحباً بك | Welcome</span>
+                        <div class="display-icons">
+                            <i class="fas fa-wifi"></i>
+                            <i class="fas fa-battery-three-quarters"></i>
+                        </div>
+                    </div>
+                    <div id="display-message" class="display-message">الرجاء إدخال الرقم السري | Please enter PIN</div>
+                    <div id="display-secondary" class="display-secondary">أدخل 4 أرقام | Enter 4 digits</div>
+                    <div id="display-amount" class="display-amount">____</div>
+                    
+                    <!-- Menu Buttons Container -->
+                    <div id="menu-container" class="menu-container" style="display: none;">
+                        <div class="menu-buttons">
+                            <div class="menu-btn withdraw" onclick="startWithdrawal()">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span id="withdraw-text">سحب نقدي</span>
+                            </div>
+                            <div class="menu-btn deposit" onclick="startDeposit()">
+                                <i class="fas fa-piggy-bank"></i>
+                                <span id="deposit-text">إيداع</span>
+                            </div>
+                            <div class="menu-btn balance" onclick="showBalance()">
+                                <i class="fas fa-wallet"></i>
+                                <span id="balance-text">عرض الرصيد</span>
+                            </div>
+                            <div class="menu-btn transfer" onclick="startTransfer()">
+                                <i class="fas fa-exchange-alt"></i>
+                                <span id="transfer-text">تحويل</span>
+                            </div>
+                            <div class="menu-btn history" onclick="showHistory()">
+                                <i class="fas fa-history"></i>
+                                <span id="history-text">السجل</span>
+                            </div>
+                            <div class="menu-btn exit" onclick="exitATM()">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span id="exit-text">خروج</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="keypad-container" class="keypad-container">
+                    <div class="keypad">
+                        <button class="key key-num" onclick="pressKey('1')">
+                            <span class="key-num">1</span>
+                            <div class="key-subtext"></div>
+                        </button>
+                        <button class="key key-num" onclick="pressKey('2')">
+                            <span class="key-num">2</span>
+                            <div class="key-subtext">ABC</div>
+                        </button>
+                        <button class="key key-num" onclick="pressKey('3')">
+                            <span class="key-num">3</span>
+                            <div class="key-subtext">DEF</div>
+                        </button>
+                        <button class="key key-num" onclick="pressKey('4')">
+                            <span class="key-num">4</span>
+                            <div class="key-subtext">GHI</div>
+                        </button>
+                        <button class="key key-num" onclick="pressKey('5')">
+                            <span class="key-num">5</span>
+                            <div class="key-subtext">JKL</div>
+                        </button>
+                        <button class="key key-num" onclick="pressKey('6')">
+                            <span class="key-num">6</span>
+                            <div class="key-subtext">MNO</div>
+                        </button>
+                        <button class="key key-num" onclick="pressKey('7')">
+                            <span class="key-num">7</span>
+                            <div class="key-subtext">PQRS</div>
+                        </button>
+                        <button class="key key-num" onclick="pressKey('8')">
+                            <span class="key-num">8</span>
+                            <div class="key-subtext">TUV</div>
+                        </button>
+                        <button class="key key-num" onclick="pressKey('9')">
+                            <span class="key-num">9</span>
+                            <div class="key-subtext">WXYZ</div>
+                        </button>
+                        <button class="key key-func" onclick="cancelOperation()">
+                            <i class="fas fa-times key-func"></i>
+                            <div class="key-subtext" id="cancel-text">إلغاء | Cancel</div>
+                        </button>
+                        <button class="key key-num" onclick="pressKey('0')">
+                            <span class="key-num">0</span>
+                        </button>
+                        <button class="key key-func" onclick="enterPressed()">
+                            <i class="fas fa-check key-func"></i>
+                            <div class="key-subtext" id="ok-text">موافق | OK</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cash-slot">
+                <div class="cash-outlet">
+                    <div class="cash-slot-glow"></div>
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="receipt-slot">
+                    <div class="receipt-notch"></div>
+                    <span id="receipt-text">إيصال | Receipt</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="atm-footer">
+            <div class="security-message">
+                <i class="fas fa-shield-alt"></i>
+                <span id="security-text">معاملات آمنة ومشفرة | Secure Transactions</span>
+            </div>
+            <div class="contact-info">
+                <span id="contact-text">للخدمة العملاء: 920000000 | Customer Service: 920000000</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification-center" class="notification-center"></div>
+
+        <script src="script.js" defer></script>
+</body>
+</html>
